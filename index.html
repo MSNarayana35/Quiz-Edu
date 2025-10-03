@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz-Edu — Modern Quiz App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark">
+  <main class="app" role="main">
+    <header>
+      <div class="logo">QE</div>
+      <div>
+        <h1>Quiz-Edu</h1>
+        <p class="lead">Lightweight, interactive quizzes — instant feedback, timers, and review.</p>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button id="toggle-theme" class="btn ghost small">🌙 Dark</button>
+        <button id="view-scores" class="btn ghost small">High Scores</button>
+        <button id="reset-storage" class="btn ghost small">Reset</button>
+      </div>
+    </header>
+
+    <section class="layout" aria-labelledby="quiz-setup">
+      <aside class="panel" aria-label="Quiz setup">
+        <h3 style="margin:0 0 10px">Create a quiz</h3>
+        <label for="num">Number of questions</label>
+        <input id="num" type="number" min="1" max="50" value="10">
+
+        <label for="category">Category (optional)</label>
+        <select id="category">
+          <option value="">Any Category</option>
+          <option value="9">General Knowledge</option>
+          <option value="17">Science & Nature</option>
+          <option value="21">Sports</option>
+          <option value="23">History</option>
+          <option value="22">Geography</option>
+          <option value="18">Computers</option>
+        </select>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="">Any</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <label for="timePer">Time per question (seconds)</label>
+        <input id="timePer" type="number" min="5" max="300" value="30">
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="start" class="btn">Start Quiz</button>
+          <button id="demo" class="btn ghost">Demo (local)</button>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.1);margin:12px 0">
+        <div class="muted">
+          Keyboard shortcuts: 1–4 select answer · Enter submit · N next.
+        </div>
+      </aside>
+
+      <section class="quiz-area">
+        <div class="meta">
+          <div>
+            <div class="muted">Question <span id="q-index">0</span> / <span id="q-total">0</span></div>
+            <div class="progress" aria-hidden="true"><div class="bar" id="progressBar"></div></div>
+          </div>
+          <div class="results">
+            <div class="muted">Score</div>
+            <div id="score" style="font-weight:800">0</div>
+          </div>
+        </div>
+
+        <div class="card" id="quizCard">
+          <div id="intro" style="display:block">
+            <h2 style="margin:0">Welcome to Quiz-Edu</h2>
+            <p class="muted" style="margin-top:8px">Choose options on the left and press <strong>Start Quiz</strong>. The app fetches questions from the Open Trivia Database (free) — offline fallback available.</p>
+          </div>
+
+          <div id="questionArea" style="display:none">
+            <div class="question" id="questionText">Question text</div>
+            <div class="answers" id="answers"></div>
+
+            <div class="controls">
+              <div class="center">
+                <div class="timer muted">Time: <span id="timer">0</span>s</div>
+                <div class="muted">|</div>
+                <div class="muted">Instant feedback: <input id="instantFeedback" type="checkbox" checked></div>
+              </div>
+
+              <div style="display:flex;gap:8px">
+                <button id="prevBtn" class="btn ghost small">Prev</button>
+                <button id="nextBtn" class="btn small">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="summaryArea" style="display:none;margin-top:12px"></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <button id="reviewBtn" class="btn ghost small" style="display:none">Review Answers</button>
+          <button id="saveScore" class="btn small" style="display:none">Save Score</button>
+        </div>
+      </section>
+    </section>
+    <footer>Built with HTML • CSS • JavaScript — Open Trivia DB optional</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
